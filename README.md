@@ -1,78 +1,51 @@
-# React + TypeScript + Vite
+# TomatoClock
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000?logo=vercel)](https://tomato-clock-zeta.vercel.app)
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev/)
 
-#my project
+簡潔、響應式的番茄鐘網頁工具，協助使用者以固定專注區間完成工作或學習。介面支援繁體中文／英文與深淺色主題，適合桌面與行動裝置。
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 功能
 
-Currently, two official plugins are available:
+- 25 分鐘專注倒數計時
+- 開始、暫停與重設控制
+- 繁中／英文介面，語系偏好保存在瀏覽器
+- Light／Dark／System 主題
+- 響應式版面
+- 完成倒數後顯示通知訊息
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 技術棧
 
-## React Compiler
+React 19 · TypeScript · Vite · Tailwind CSS 4 · i18next · next-themes · Sonner
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 本地開發
 
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+品質檢查與正式建置：
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run build
 ```
+
+## 專案結構
+
+```text
+src/
+├── components/       # Theme provider
+├── i18n/locales/     # English and Traditional Chinese copy
+├── pages/            # Timer page and interaction logic
+├── App.tsx           # Route entry
+└── main.tsx          # Application bootstrap
+```
+
+## 後續可延伸
+
+- 自訂專注與休息時間
+- 工作／休息階段自動切換
+- 瀏覽器通知與提示音
+- 每日專注統計
